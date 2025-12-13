@@ -2,7 +2,7 @@
 import axios, { type AxiosInstance,  type AxiosResponse, type InternalAxiosRequestConfig, AxiosError } from "axios";
 import { parseApiError, type ParsedError } from "./error-handler";
 
-const BASE_URL = 'http://localhost:3000'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL 
 
 const axiosInstance: AxiosInstance = axios.create({
   baseURL: BASE_URL,

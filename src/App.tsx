@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import './App.css'
 import SignIn from "./pages/signin";
@@ -16,7 +16,7 @@ function App() {
       <div className="min-h-screen bg-gray-100">
         <AuthProvider>
         <Routes>
-         
+          <Route path="/" element={<Navigate to="/signin" />} />
           <Route path="/signin" element={<SignIn />} /> 
           <Route path="/signup" element={<SignUp />} />
           <Route path="/home" element={<Home />} />

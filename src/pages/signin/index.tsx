@@ -149,7 +149,7 @@ export default function SignIn() {
   return (
     <AuthLayout 
     title="Welcome Back" 
-    description="Enter your credentials to continue.">
+    description="">
 
       <SignInForm />
     </AuthLayout>

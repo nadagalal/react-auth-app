@@ -165,7 +165,7 @@ export default function SignUp() {
   return (
       <AuthLayout 
       title="Welcome" 
-      description="Create an account and start exploring the platform built with reliability, elegance, and performance in mind.">
+      description="Create an account and start exploring.">
         <SignUpForm />
       </AuthLayout>
 
