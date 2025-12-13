@@ -5,6 +5,7 @@ import SignIn from "./pages/signin";
 import SignUp from "./pages/signup";
 import Home from "./pages/home";
 import { AuthProvider } from "./contexts/authContext";
+import Profile from "./pages/profile";
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           <Route path="/signin" element={<SignIn />} /> 
           <Route path="/signup" element={<SignUp />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
         </AuthProvider>
       </div>

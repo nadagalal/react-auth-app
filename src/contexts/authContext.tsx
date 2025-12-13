@@ -9,8 +9,8 @@ import {
   import { apiService } from "@/lib/axios-config";
   import { ENDPOINTS } from "@/lib/endpoints";
   
-  interface CurrentUser {
-    id: string;
+  export interface CurrentUser {
+    _id: string;
     name: string;
     email: string;
   }
@@ -36,13 +36,13 @@ import {
     }, []);
   
     const fetchCurrentUser = async () => {
+
       setIsLoading(true);
-      
+      console.log("fetchCurrentUser", ENDPOINTS.AUTH.ME)
       await apiService({
         method: "get",
         endpoint: ENDPOINTS.AUTH.ME,
         onSuccess: (data) => {
-          console.group("DATA",data)
           setCurrentUser(data.user || data)
         },
         onError: (error) => {
@@ -55,6 +55,7 @@ import {
     };
 
     const login = (currentUser: CurrentUser) => {
+      console.log("login", currentUser)
       setCurrentUser(currentUser)
     }
 

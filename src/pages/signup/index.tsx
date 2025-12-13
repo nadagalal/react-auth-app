@@ -18,7 +18,7 @@ import { apiService } from "@/lib/axios-config";
 import { ENDPOINTS } from "@/lib/endpoints";
 import { type ParsedError } from "@/lib/error-handler";
 import AuthLayout from "@/components/shared/AuthLayout.tsx";
-import { useAuth } from "@/contexts/authContext";
+import { useAuth, type CurrentUser } from "@/contexts/authContext";
 
 const STRONG_PASSWORD_REGEX =
   /^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
@@ -57,9 +57,9 @@ const SignUpForm = () => {
       method: "post",
       endpoint: ENDPOINTS.AUTH.SIGN_UP,
       data,
-      onSuccess: (data: { user: any }) => {
-        console.log("set current user", data.user)
-        login(data.user);
+      onSuccess: (responseData: CurrentUser) => {
+        console.log("set current user", responseData)
+        login(responseData);
         navigate("/home");
       },
       onError: (error) => {

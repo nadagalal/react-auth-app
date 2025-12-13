@@ -18,7 +18,7 @@ import { ENDPOINTS } from "@/lib/endpoints";
 import { apiService, AXIOS_METHODS } from "@/lib/axios-config";
 import { type ParsedError } from "@/lib/error-handler";
 import AuthLayout from "@/components/shared/AuthLayout.tsx";
-import { useAuth } from "@/contexts/authContext";
+import { useAuth, type CurrentUser } from "@/contexts/authContext";
 
 const signInSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -47,10 +47,9 @@ const SignInForm = () => {
       method: AXIOS_METHODS.POST,
       endpoint: ENDPOINTS.AUTH.SIGN_IN,
       data,
-      onSuccess: (data: { user: any }) => {
-        console.log("set current user", data.user)
-        login(data.user);
-        navigate("/home");
+      onSuccess: (responseData: CurrentUser) => {
+        login(responseData);
+        navigate("/home");data
       },
       onError: (error) => {
         setApiError(error);

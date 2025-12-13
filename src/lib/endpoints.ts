@@ -6,6 +6,6 @@ export const ENDPOINTS = {
       ME: '/auth/me',
     },
     USER: {
-      PROFILE: (id: string | number) => `/user/${id}`,
+      PROFILE: (id: string | number) => `/users/${id}`,
     },
   };

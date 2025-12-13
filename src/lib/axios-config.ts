@@ -62,11 +62,9 @@ export const apiService = async <T = any>({
       onSuccess?.(response.data);
       return response.data;
     } catch (error: any) {
-      // Error is already parsed by the response interceptor
       const parsedError: ParsedError = error as ParsedError;
-      console.log("parsed error", parsedError)
       onError?.(parsedError);
-      throw parsedError; // Re-throw to allow caller to handle if needed
+      throw parsedError; 
     }
   };
 
