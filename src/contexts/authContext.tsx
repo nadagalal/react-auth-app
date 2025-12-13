@@ -38,7 +38,6 @@ import {
     const fetchCurrentUser = async () => {
 
       setIsLoading(true);
-      console.log("fetchCurrentUser", ENDPOINTS.AUTH.ME)
       await apiService({
         method: "get",
         endpoint: ENDPOINTS.AUTH.ME,
@@ -55,7 +54,6 @@ import {
     };
 
     const login = (currentUser: CurrentUser) => {
-      console.log("login", currentUser)
       setCurrentUser(currentUser)
     }
 

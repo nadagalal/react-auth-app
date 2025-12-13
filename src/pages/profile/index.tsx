@@ -1,7 +1,4 @@
 
-
-
-
 import { useEffect, useState } from "react";
 import { apiService, AXIOS_METHODS } from "@/lib/axios-config";
 import { ENDPOINTS } from "@/lib/endpoints";
@@ -21,7 +18,6 @@ useEffect(() => {
       method: AXIOS_METHODS.GET,
       endpoint: ENDPOINTS.USER.PROFILE(currentUser?._id),
       onSuccess: (responseData: CurrentUser) => {
-        console.log("set current user", responseData)
         setUserData(responseData);
       },
       onError: (error) => {
@@ -31,7 +27,6 @@ useEffect(() => {
   }
 }
 , [currentUser?._id]);
-console.log("userData", userData)
 
   return (
        <PageLayout>

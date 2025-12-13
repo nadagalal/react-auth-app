@@ -15,7 +15,6 @@ export const parseApiError = (error: any): ParsedError => {
       const serverMessage = error.response.data?.message;
       const serverError = error.response.data?.error;
       
-      console.log("message",getServerErrorMessage(statusCode, serverMessage, serverError) )
       return {
         type: "server",
         statusCode,

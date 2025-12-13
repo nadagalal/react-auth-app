@@ -58,7 +58,6 @@ const SignUpForm = () => {
       endpoint: ENDPOINTS.AUTH.SIGN_UP,
       data,
       onSuccess: (responseData: CurrentUser) => {
-        console.log("set current user", responseData)
         login(responseData);
         navigate("/home");
       },
